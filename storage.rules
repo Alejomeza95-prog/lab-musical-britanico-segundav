@@ -1,0 +1,23 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isAdmin() {
+      return request.auth != null &&
+        request.auth.token.email in [
+          "sandracastro626@gmail.com",
+          "diegoalejandro.narvaezmeza95@gmail.com"
+        ];
+    }
+    
+    match /inventory/{imageId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    
+    match /{allPaths=**} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+  }
+}

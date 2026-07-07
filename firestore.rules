@@ -1,0 +1,25 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null &&
+        request.auth.token.email in [
+          "sandracastro626@gmail.com",
+          "diegoalejandro.narvaezmeza95@gmail.com",
+          "mafecogu16@gmail.com",
+          "marloncoral@gmail.com"
+        ];
+    }
+
+    match /laboratoryItems/{itemId} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /practices/{practiceId} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+    }
+  }
+}

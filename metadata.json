@@ -1,0 +1,6 @@
+{
+  "name": "Inventario de Laboratorio – Colegio Musical Británico",
+  "description": "Sistema para la administración y consulta mediante códigos QR de los materiales de laboratorio de Física y Química.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
